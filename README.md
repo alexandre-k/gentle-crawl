@@ -10,6 +10,9 @@ Polite HTTP fetching and home-line connection protection extracted from Agent Ne
   - `MemoryStore`: in-memory storage.
   - `FileStore`: directory-backed storage (`settings.json` and `pages/<hash>.cache`).
   - Implement `Store` directly for PostgreSQL or any other database.
+- **`public`**: SSRF-safe public IP/URL validation (`is_public`, `public_url`), DNS resolver (`PublicResolver`, filtering private/internal addresses with cached IPv6 probing), and `client_builder(line, user_agent)`.
+- **`html`**: HTML entity decoding (`decode_entities`), plain-text extraction (`html_to_text`), HTML-to-Markdown conversion (`html_to_markdown`), and page/meta extraction (`parse_page`, `page_meta`, `Page`, `PageMeta`).
+- **`feed`**: Pure RSS 2.0, RSS 1.0 (RDF) and Atom parser (`feed::parse`), `<link rel="alternate">` discovery (`feed::discover`), and public feed URL normalisation (`feed::normalise`).
 
 ## Quick example
 
