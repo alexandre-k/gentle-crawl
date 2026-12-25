@@ -1,9 +1,13 @@
 [package]
 name = "gentle-crawl"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2024"
 description = "Polite HTTP fetching: per-host pacing, robots.txt, conditional GETs, 429/503 retries, pluggable cache storage, home-line protection, SSRF-safe public URL/DNS resolution, HTML-to-Markdown extraction, and RSS/Atom feed parsing"
 license = "Apache-2.0"
+repository = "https://github.com/alexandre-k/gentle-crawl"
+readme = "README.md"
+keywords = ["crawler", "robots", "rss", "http", "rate-limit"]
+categories = ["web-programming::http-client", "caching"]
 
 [dependencies]
 encoding_rs = "0.8"
