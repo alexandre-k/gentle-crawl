@@ -27,7 +27,7 @@ Six requests from you. The site saw a visitor who paused between pages, asked a 
 ## Use it
 
 ```sh
-cargo add gentle-crawl reqwest
+cargo add gentle-crawl reqwest@0.12
 cargo add tokio --features full
 ```
 
