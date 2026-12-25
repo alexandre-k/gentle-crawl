@@ -28,3 +28,7 @@ pub use line::{Count, Counted, Line, Turn, reader};
 pub use polite::*;
 pub use public::{PublicResolver, client_builder, is_public, public_url};
 pub use store::{BoxFuture, FileStore, MemoryStore, Store, StoreStats, StoredFetch};
+
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeExamples;
