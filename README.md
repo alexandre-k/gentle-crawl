@@ -35,19 +35,20 @@ cargo add tokio --features full
 use gentle_crawl::{ACCEPT_HTML, FileStore, Kind, Line, Polite, client_builder, parse_page, public_url};
 use std::sync::Arc;
 
-# async fn run() -> Result<(), Box<dyn std::error::Error>> {
-let me = "MyBot/0.1 (+https://example.com/bot)"; // Say who you are.
-let line = Arc::new(Line::new(1.0));
-let polite = Polite::with_user_agent(line.clone(), me, "mybot");
-polite.set_store(Arc::new(FileStore::new("pages")?)); // Kept between runs.
-let http = client_builder(&line, me).build()?;
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let me = "MyBot/0.1 (+https://example.com/bot)"; // Say who you are.
+    let line = Arc::new(Line::new(1.0));
+    let polite = Polite::with_user_agent(line.clone(), me, "mybot");
+    polite.set_store(Arc::new(FileStore::new("pages")?)); // Kept between runs.
+    let http = client_builder(&line, me).build()?;
 
-let url = public_url("https://example.com/article")?; // Refuses private addresses.
-let answer = polite.get(&http, url, 600 * 1024, ACCEPT_HTML, Kind::Page).await?;
-let page = parse_page(&answer.url, &answer.body, 10_000);
-println!("{}\n\n{}", page.title, page.text);
-# Ok(())
-# }
+    let url = public_url("https://example.com/article")?; // Refuses private addresses.
+    let answer = polite.get(&http, url, 600 * 1024, ACCEPT_HTML, Kind::Page).await?;
+    let page = parse_page(&answer.url, &answer.body, 10_000);
+    println!("{}\n\n{}", page.title, page.text);
+    Ok(())
+}
 ```
 
 ## What you get
@@ -68,16 +69,16 @@ A program that reads 1,500 feeds can take a whole home offline. Many home lines 
 So background work here opens only as many new connections a second as you allow, counting everyone else's. When 8 sites in a row can't be reached, it stops and tries one a minute later. Requests that someone is waiting for go straight through.
 
 ```rust,no_run
-# async fn run(polite: gentle_crawl::Polite, http: reqwest::Client, feed: reqwest::Url) -> Result<(), String> {
-use gentle_crawl::{ACCEPT_RSS, Kind, feed, reader};
+use gentle_crawl::{ACCEPT_RSS, Kind, Polite, feed, reader};
 
-// `reader` marks background work: it waits for its turn on the line.
-let answer = reader(polite.get(&http, feed, 1024 * 1024, ACCEPT_RSS, Kind::Feed)).await?;
-for item in feed::parse(&answer.body).items {
-    println!("{}  {}", item.title, item.url);
+async fn headlines(polite: &Polite, http: &reqwest::Client, url: reqwest::Url) -> Result<(), String> {
+    // `reader` marks background work: it waits for its turn on the line.
+    let answer = reader(polite.get(http, url, 1024 * 1024, ACCEPT_RSS, Kind::Feed)).await?;
+    for item in feed::parse(&answer.body).items {
+        println!("{}  {}", item.title, item.url);
+    }
+    Ok(())
 }
-# Ok(())
-# }
 ```
 
 ## When to use something else
